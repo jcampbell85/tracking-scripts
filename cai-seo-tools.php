@@ -27,7 +27,7 @@ if(!class_exists('CAI_SEO_Tools')){
 
     function load_dependencies(){
       require_once CAI_SEO_TOOLS_DIR . '/includes/class-cai-seo-tools-gtm.php';
-      require_once CAI_SEO_TOOLS_DIR . '/includes/class-cai-seo-tools-analytics.php';
+      //require_once CAI_SEO_TOOLS_DIR . '/includes/class-cai-seo-tools-analytics.php';
     }
 
     function init(){
