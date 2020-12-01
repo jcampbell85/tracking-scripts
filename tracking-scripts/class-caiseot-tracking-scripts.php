@@ -1,60 +1,30 @@
 <?php
 if(!defined('ABSPATH')){ exit; }
 
-if(!class_exists('CAI_SEO_Tools_GTM')){
-  class CAI_SEO_Tools_GTM{
+if(!class_exists('CAISEOT_Tracking_Scripts')){
+  class CAISEOT_Tracking_Scripts{
+    private $settings;
     private $gtm_id = '';
-    private $body_open_support = false;
 
-    function __construct(){
+    function __construct($settings){
+      $this->settings = $settings;
       $this->gtm_id = get_option('gtm_id');
-      $this->body_open_support = $this->is_body_open_supported();
+
+      $this->public_init();
+      $this->admin_init();
             
       add_action('admin_menu', array($this, 'create_gtm_setting_menu'));
       add_action('admin_init', array($this, 'gtm_page_init'));
-
-      if(!is_admin()){
-        add_action('wp_head', array($this, 'head_insert'), 5);
-        add_action('wp_body_open', array($this, 'body_open_insert'), 5);
-        add_action('wp_footer', array($this, 'footer_insert'), 5);
-      }
     }
 
-    function head_insert(){
-      if($this->gtm_id != ''){
-        printf('<!-- Google Tag Manager -->' . "\n" . 
-                '<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({\'gtm.start\':
-                  new Date().getTime(),event:\'gtm.js\'});var f=d.getElementsByTagName(s)[0],
-                  j=d.createElement(s),dl=l!=\'dataLayer\'?\'&l=\'+l:\'\';j.async=true;j.src=
-                  \'https://www.googletagmanager.com/gtm.js?id=\'+i+dl;f.parentNode.insertBefore(j,f);
-                  })(window,document,\'script\',\'dataLayer\',\'%s\');</script>' . "\n" . 
-                '<!-- End Google Tag Manager -->' . "\n",
-                $this->gtm_id
-              );
-      }
-
-      $head_insert = get_option('cai_seo_tools_head_insert');
-      if($head_insert != ''){
-        echo $head_insert . "\n";
-      }
+    function public_init(){
+      require_once $this->settings['dir'] . '/tracking-scripts/public/class-caiseot-tracking-scripts-public.php';
+      $tacking_scripts_public = new CAISEOT_Tracking_Scripts_Public($this->settings, $this->gtm_id);
     }
 
-    function body_open_insert(){
-      if($this->gtm_id != ''){
-        printf('<!-- Google Tag Manager (noscript) -->' . "\n" .
-                '<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=%s"
-                  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>' . "\n" .
-                '<!-- End Google Tag Manager (noscript) -->' . "\n",
-                $this->gtm_id
-              );
-      }
-    }
-
-    function footer_insert(){
-      $footer_insert = get_option('cai_seo_tools_footer_insert');
-      if($footer_insert != ''){
-        echo $footer_insert . "\n";
-      }
+    function admin_init(){
+      require_once $this->settings['dir'] . '/tracking-scripts/admin/class-caiseot-tracking-scripts-admin.php';
+      $tracking_scripts_admin = new CAISEOT_Tracking_Scripts_Admin($this->settings, $this->gtm_id);
     }
 
     function create_gtm_setting_menu(){
@@ -135,13 +105,16 @@ if(!class_exists('CAI_SEO_Tools_GTM')){
     }
 
     function gtm_id_callback(){
-      if($this->body_open_support){
+      if($this->settings['body_open_support'] == 'yes'){
+        $message = 'Only enter the tag manager id - the rest of the code will automatically be entered in the <head> section and after the <body> open section.';
         printf(
-          '<input type="text" id="gtm_id" name="gtm_id" value="%s" />',
-          isset($this->gtm_id) ? esc_attr($this->gtm_id) : ''
+          '<input type="text" id="gtm_id" name="gtm_id" value="%s" />%s',
+          isset($this->gtm_id) ? esc_attr($this->gtm_id) : '',
+          '<br />' . esc_html__($message, 'cai-seo-tools')
         );
       }
       else{
+        //add a button to re-check - use update_option to empty the value first
         $message = '<p>This theme does not support wp_body_open. The code for the Google Tag Manager will need to be added manually. To enable wp_body_open support you must be running WordPress version 5.2 or later and call wp_body_open() directly after the opening <body> tag.</p>';
         printf(esc_html__($message, 'cai-seo-tools'));
       }
@@ -159,20 +132,6 @@ if(!class_exists('CAI_SEO_Tools_GTM')){
         '<textarea rows="8" id="cai_seo_tools_footer_insert" name="cai_seo_tools_footer_insert">%s</textarea>',
         esc_html(get_option('cai_seo_tools_footer_insert'))
       );
-    }
-
-    function is_body_open_supported(){
-      if(!function_exists('wp_body_open')){
-        return false;
-      }
-
-      $body_open_function = 'wp_body_open\s*\(|do_action\s*\(\s*["\']wp_body_open';
-      $header_file = file_get_contents(get_stylesheet_directory() . '/header.php');
-      if(preg_match('/' . $body_open_function . '/i', $header_file) > 0){
-        return true;
-      }
-
-      return false;
     }
   } //end class
 }
