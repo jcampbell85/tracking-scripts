@@ -99,7 +99,7 @@ if(!class_exists('CAI_SEO_Tools')){
         $this->settings['version']
       );
 
-      wp_enqueue_style($this->settings['plugin-name']);
+      wp_enqueue_style($this->settings['plugin_name']);
     }
 
     function create_admin_menu(){
