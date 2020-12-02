@@ -58,13 +58,6 @@ if(!class_exists('CAI_SEO_Tools')){
 
       add_action('admin_init', array($this, 'register_body_open_support_setting'));
 
-      if($this->settings['body_open_support'] == '' || $this->settings['body_open_support'] == false){
-        $body_open_test = $this->is_body_open_supported();
-        if(current_user_can('manage_options')){
-          update_option('caiseot_body_open_support', $body_open_test);
-        }
-      }
-
       add_action('admin_enqueue_scripts', array($this, 'enqueue_admin_styles'));
       add_action('admin_menu', array($this, 'create_admin_menu'));
 
@@ -81,7 +74,7 @@ if(!class_exists('CAI_SEO_Tools')){
     }
 
     function load_textdomain(){
-      load_plugin_textdomain($this->settings['plugin-name'], false, basename(dirname(__FILE__)) . '/languages');
+      load_plugin_textdomain($this->settings['plugin_name'], false, basename(dirname(__FILE__)) . '/languages');
     }
 
     function register_body_open_support_setting(){
@@ -89,12 +82,19 @@ if(!class_exists('CAI_SEO_Tools')){
         'misc',
         'caiseot_body_open_support'
       );
+      
+      if($this->settings['body_open_support'] == '' || $this->settings['body_open_support'] == false){
+        $body_open_test = $this->is_body_open_supported();
+        if(is_admin() && current_user_can('manage_options')){
+          update_option('caiseot_body_open_support', $body_open_test);
+        }
+      }
     }
 
     function enqueue_admin_styles(){
       wp_register_style(
-        $this->settings['plugin-name'],
-        $this->setting['url'] . 'css/cai-seo-tools.css',
+        $this->settings['plugin_name'],
+        $this->settings['url'] . 'css/cai-seo-tools.css',
         false,
         $this->settings['version']
       );
