@@ -56,6 +56,8 @@ if(!class_exists('CAI_SEO_Tools')){
     function init(){
       add_action('init', array($this, 'load_textdomain'));
 
+      add_action('admin_init', array($this, 'register_body_open_support_setting'));
+
       if($this->settings['body_open_support'] == '' || $this->settings['body_open_support'] == false){
         $body_open_test = $this->is_body_open_supported();
         if(current_user_can('manage_options')){
@@ -80,6 +82,13 @@ if(!class_exists('CAI_SEO_Tools')){
 
     function load_textdomain(){
       load_plugin_textdomain($this->settings['plugin-name'], false, basename(dirname(__FILE__)) . '/languages');
+    }
+
+    function register_body_open_support_setting(){
+      add_settings_section(
+        'misc',
+        'caiseot_body_open_support'
+      );
     }
 
     function enqueue_admin_styles(){
@@ -121,7 +130,6 @@ if(!class_exists('CAI_SEO_Tools')){
 
       return 'no';
     }
-
   } //end class
 
   $cai_seo_tools = new CAI_SEO_Tools();
