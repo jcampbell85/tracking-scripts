@@ -78,8 +78,8 @@ if(!class_exists('CAI_SEO_Tools')){
     }
 
     function register_body_open_support_setting(){
-      add_settings_section(
-        'misc',
+      register_setting(
+        'general',
         'caiseot_body_open_support'
       );
       
