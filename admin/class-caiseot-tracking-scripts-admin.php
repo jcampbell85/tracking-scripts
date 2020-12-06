@@ -1,4 +1,15 @@
 <?php
+/**
+ * CAISEOT_Tracking_Scripts_Admin
+ * 
+ * The admin functions of the Tracking Scripts portion of the plugin
+ * 
+ * @type class
+ * @since 1.0.0
+ * 
+ * @param $settings
+ * @return n/a
+ */
 if(!defined('ABSPATH')){ exit; }
 
 if(!class_exists('CAISEOT_Tracking_Scripts_Admin')){
@@ -33,26 +44,18 @@ if(!class_exists('CAISEOT_Tracking_Scripts_Admin')){
       add_settings_section(
         'caiseot_gtm_settings_section',
         'Google Tag Manager ID',
-        array($this, 'print_gtm_section_info'),
-        'cai-seo-tools-menu'
+        '',
+        'caiseot-gtm-settings'
       );
       $this->register_gtm_settings_fields();
 
       add_settings_section(
         'caiseot_tracking_scripts_settings_section',
         'Tracking Scripts',
-        array($this, 'print_tracking_scripts_section_info'),
+        '',
         'cai-seo-tools-menu'
       );
       $this->register_tracking_scripts_settings_fields();
-    }
-
-    function print_gtm_section_info(){
-      printf(esc_html__('Enter the Google Tag Manager container ID ("GTM-XXXX"). The rest of the code will entered automatically, if supported.', 'cai-seo-tools'));
-    }
-
-    function print_tracking_scripts_section_info(){
-      printf(esc_html__('Use these fields to add additional tracking scripts (ex.HotJar, SharpSpring, chat bots, etc.) to the head or footer sections or immediately after the opening body tag.', 'cai-seo-tools'));
     }
 
     function register_gtm_settings_fields(){

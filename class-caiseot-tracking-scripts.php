@@ -1,4 +1,15 @@
 <?php
+/**
+ * CAISEOT_Tracking_Scripts
+ * 
+ * Initializer for the tracking scripts portion of the plugin
+ * 
+ * @type class
+ * @since 1.0.0
+ * 
+ * @param $settings (array)
+ * @return n/a
+ */
 if(!defined('ABSPATH')){ exit; }
 
 if(!class_exists('CAISEOT_Tracking_Scripts')){

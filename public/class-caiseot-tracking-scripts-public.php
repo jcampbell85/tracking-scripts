@@ -13,7 +13,7 @@ if(!class_exists('CAISEOT_Tracking_Scripts_Public')){
       add_action('wp_head', array($this, 'head_insert'), 5);
       add_action('wp_footer', array($this, 'footer_insert'), 5);
       
-      if($this->settings['caiseot_body_open_support'] == 'yes'){
+      if($this->settings['body_open_support'] == 'yes'){
         add_action('wp_body_open', array($this, 'body_open_insert'), 5);
       }
     }
@@ -31,7 +31,7 @@ if(!class_exists('CAISEOT_Tracking_Scripts_Public')){
               );
       }
 
-      $head_insert = get_option('cai_seo_tools_head_insert');
+      $head_insert = get_option('caiseot_head_insert');
       if($head_insert != ''){
         echo $head_insert . "\n";
       }
@@ -46,10 +46,15 @@ if(!class_exists('CAISEOT_Tracking_Scripts_Public')){
                 $this->gtm_id
               );
       }
+
+      $body_insert = get_option('caiseot_body_open_insert');
+      if($body_insert != ''){
+        echo $body_insert . "\n";
+      }
     }
 
     function footer_insert(){
-      $footer_insert = get_option('cai_seo_tools_footer_insert');
+      $footer_insert = get_option('caiseot_footer_insert');
       if($footer_insert != ''){
         echo $footer_insert . "\n";
       }
