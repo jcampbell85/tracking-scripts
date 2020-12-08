@@ -15,11 +15,9 @@ if(!defined('ABSPATH')){ exit; }
 if(!class_exists('CAISEOT_Tracking_Scripts_Admin')){
   class CAISEOT_Tracking_Scripts_Admin{
     private $settings;
-    private $gtm_id;
 
-    function __construct($settings, $gtm_id){
+    function __construct($settings){
       $this->settings = $settings;
-      $this->gtm_id = $gtm_id;
     }
 
     function create_tracking_scripts_menu(){

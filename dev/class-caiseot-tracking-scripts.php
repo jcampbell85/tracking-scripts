@@ -43,7 +43,7 @@ if(!class_exists('CAISEOT_Tracking_Scripts')){
     }
 
     function define_admin_hooks(){
-      $tracking_scripts_admin = new CAISEOT_Tracking_Scripts_Admin($this->settings, $this->gtm_id);
+      $tracking_scripts_admin = new CAISEOT_Tracking_Scripts_Admin($this->settings);
 
       add_action('admin_menu', array($tracking_scripts_admin, 'create_tracking_scripts_menu'));
       add_action('admin_init', array($tracking_scripts_admin, 'tracking_scripts_page_init'));
