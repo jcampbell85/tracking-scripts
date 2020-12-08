@@ -20,9 +20,6 @@ if(!class_exists('CAISEOT_Tracking_Scripts_Admin')){
     function __construct($settings, $gtm_id){
       $this->settings = $settings;
       $this->gtm_id = $gtm_id;
-
-      add_action('admin_menu', array($this, 'create_tracking_scripts_menu'));
-      add_action('admin_init', array($this, 'tracking_scripts_page_init'));
     }
 
     function create_tracking_scripts_menu(){

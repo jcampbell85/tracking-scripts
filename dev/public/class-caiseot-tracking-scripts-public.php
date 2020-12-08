@@ -3,19 +3,10 @@ if(!defined('ABSPATH')){ exit; }
 
 if(!class_exists('CAISEOT_Tracking_Scripts_Public')){
   class CAISEOT_Tracking_Scripts_Public{
-    private $settings;
-    private $gtm_id = '';
+    private $gtm_id;
 
-    function __construct($settings, $gtm_id){
-      $this->settings = $settings;
+    function __construct($gtm_id){
       $this->gtm_id = $gtm_id;
-
-      add_action('wp_head', array($this, 'head_insert'), 5);
-      add_action('wp_footer', array($this, 'footer_insert'), 5);
-      
-      if($this->settings['body_open_support'] == 'yes'){
-        add_action('wp_body_open', array($this, 'body_open_insert'), 5);
-      }
     }
 
     function head_insert(){
