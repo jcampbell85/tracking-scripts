@@ -20,22 +20,22 @@ if(!class_exists('CAISEOT_Tracking_Scripts_Admin')){
       $this->settings = $settings;
     }
 
-    function create_tracking_scripts_menu(){
+    function create_menu_item(){
       add_submenu_page(
         'cai-seo-tools-menu',
         esc_html__('Tracking Scripts', 'cai-seo-tools'),
         esc_html__('Tracking Scripts', 'cai-seo-tools'),
         'manage_options',
         'cai-seo-tools-menu',
-        array($this, 'tracking_scripts_page_display')
+        array($this, 'page_display')
       );
     }
 
-    function tracking_scripts_page_display(){
-      require_once $this->settings['dir'] . '/tracking-scripts/admin/settings-forms.php';
+    function page_display(){
+      require_once $this->settings['dir'] . '/tracking-scripts/admin/caiseot-tracking-scripts-settings-form.php';
     }
 
-    function tracking_scripts_page_init(){
+    function create_settings_page(){
       add_settings_section(
         'caiseot_gtm_settings_section',
         'Google Tag Manager ID',
@@ -57,7 +57,10 @@ if(!class_exists('CAISEOT_Tracking_Scripts_Admin')){
       register_setting(
         'caiseot_gtm_settings_section',
         'caiseot_gtm_id',
-        'trim'
+        array(
+          'type' => 'string',
+          'sanitize_callback' => 'sanitize_text_field'
+        )
       );
     }
 
@@ -65,19 +68,28 @@ if(!class_exists('CAISEOT_Tracking_Scripts_Admin')){
       register_setting(
         'caiseot_tracking_scripts_settings_section',
         'caiseot_head_insert',
-        'trim'
+        array(
+          'type' => 'string',
+          'sanitize_callback' => 'trim'
+        )
       );
 
       register_setting(
         'caiseot_tracking_scripts_settings_section',
         'caiseot_body_open_insert',
-        'trim'
+        array(
+          'type' => 'string',
+          'sanitize_callback' => 'trim'
+        )
       );
 
       register_setting(
         'caiseot_tracking_scripts_settings_section',
         'caiseot_footer_insert',
-        'trim'
+        array(
+          'type' => 'string',
+          'sanitize_callback' => 'trim'
+        )
       );
     }
   }
